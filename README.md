@@ -23,7 +23,7 @@ A version check picks the newest stable releases that work together, so no versi
 ## Install
 
 ```bash
-git clone https://github.com/pratikshasontakke7/creating-projects.git ~/.claude/skills/creating-projects
+git clone https://github.com/MTechZilla/creating-projects.git ~/.claude/skills/creating-projects
 ```
 
 ## Use
