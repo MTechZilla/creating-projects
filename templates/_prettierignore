@@ -1,0 +1,11 @@
+.next
+.claude
+.storybook/storybook.lock
+coverage
+next-env.d.ts
+package-lock.json
+playwright-report
+storybook-static
+test-results
+# Kept as shadcn writes them, so its updates stay easy to compare
+src/components/ui

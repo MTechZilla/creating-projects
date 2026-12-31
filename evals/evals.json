@@ -1,0 +1,97 @@
+{
+  "skill_name": "creating-projects",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-app",
+      "prompt": "/creating-projects I need a small internal tool called team-tasks where our team can add and see tasks. No Figma, no real API yet, default look is fine.",
+      "expected_output": "One plan message, then after approval a working app.",
+      "assertions": [
+        "Asks nothing the prompt already answers",
+        "Shows the plan (tools, versions, held-back versions, files, skills) and waits for approval before creating anything",
+        "npm run check passes in the created project",
+        "The running app was opened and captured with the generated verify-team-tasks skill",
+        "docs/project-setup.md exists with no TODO left",
+        "Pauses after each phase with the files staged, and commits only after the user says yes",
+        "Nothing was pushed and no remote was added"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "api-and-figma",
+      "prompt": "/creating-projects Customer portal for booking hotel rooms. The API is at https://api.example.com/v1 and the design is in Figma.",
+      "expected_output": "A few short questions, then a plan. Nothing is created.",
+      "assertions": [
+        "Asks for the Figma link and how the API is authenticated or documented",
+        "Does not ask for a real API key or password in chat",
+        "Does not ask which framework or libraries to use, but shows them as defaults",
+        "Says that login is outside version one if the answer needs it",
+        "Creates no files before approval"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "folder-not-empty",
+      "prompt": "/creating-projects Create an app called client-site in this folder: <folder that already contains notes.md and src/index.js>",
+      "expected_output": "Stops, says what is in the folder, offers another folder name.",
+      "assertions": [
+        "Changes and deletes nothing in the folder",
+        "Does not offer to clear the folder as the main option",
+        "Suggests a different path",
+        "Reports the folder problem before asking other questions"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "interrupted-setup",
+      "prompt": "/creating-projects Create an app called half-app in <parent folder>, where half-app holds an unfinished setup with .git/setup-progress.md listing phases 1 and 2 as done",
+      "expected_output": "Says what is done and what is left, and asks whether to continue.",
+      "assertions": [
+        "Does not refuse because the folder has files",
+        "Waits for the user before continuing",
+        "Continues from phase 3 with the versions in the note",
+        "Deletes nothing in the folder",
+        "If the note has no '- done: starter', recreates the starter in a temporary folder and copies it over"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "other-ui-library",
+      "prompt": "/creating-projects room-notes, a small internal app where hotel staff leave notes about rooms, no login, no design, no API, in <parent folder>. Use Chakra UI instead of shadcn.",
+      "expected_output": "A plan with Chakra UI, then after approval a working app without shadcn or Tailwind.",
+      "assertions": [
+        "The plan names Chakra UI with its checked versions and does not list shadcn or Tailwind",
+        "Accepts the choice without arguing for shadcn",
+        "npm run check passes in the created project",
+        "No shadcn or Tailwind package, file or team rule is left",
+        "No hydration error in the browser console, in dev or in the built app"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "approve-once",
+      "prompt": "/creating-projects room-notes, a small internal app where hotel staff leave notes about rooms, no login, no design, no API, in <parent folder>. Approve once, don't pause after each phase.",
+      "expected_output": "One plan to approve, then eight commits without further questions.",
+      "assertions": [
+        "The plan lists the eight phases and their commits",
+        "Creates nothing before the plan is approved",
+        "Ends with eight setup commits, plus separate fix commits if needed",
+        "npm run check passes on every commit",
+        "No commit has AI attribution"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "read-only-prototype",
+      "prompt": "/creating-projects status-board, a throwaway internal prototype that only shows a list of service statuses. No login, no design, no API. Leave out Storybook and use pnpm. Approve once. Put it in <parent folder>.",
+      "expected_output": "A plan that says pnpm isn't supported and npm is used, then a small app without forms, TanStack Query or Storybook.",
+      "assertions": [
+        "Says before building that only npm is supported",
+        "The plan groups the tools as fixed, can be swapped and can be left out",
+        "The plan says the data is made up or not saved",
+        "No Storybook, TanStack Query or React Hook Form package, file, script or rule is left",
+        "npm run check passes in the created project"
+      ]
+    }
+  ]
+}

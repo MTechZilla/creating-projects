@@ -1,0 +1,6 @@
+# Copy to .env.local. Never commit real values.
+# Add every new variable here and in src/env.ts, with a harmless value that passes
+# the check there: CI and the tests use this file.
+
+# Public address of the site, used in links and link previews
+NEXT_PUBLIC_APP_URL=http://localhost:3000
